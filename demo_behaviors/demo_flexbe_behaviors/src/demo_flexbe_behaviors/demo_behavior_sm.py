@@ -9,7 +9,6 @@
 
 from flexbe_core import Behavior, Autonomy, OperatableStateMachine, ConcurrencyContainer, PriorityContainer, Logger
 from demo_flexbe_states.go_forward_state import DemoFState
-from demo_flexbe_states.turn_state import DemoTState
 # Additional imports can be added inside the following tags
 # [MANUAL_IMPORT]
 
@@ -34,8 +33,6 @@ class DemoBehaviorSM(Behavior):
 		self.add_parameter('my_speed', 0.4)
 		self.add_parameter('my_travel_dist', 1)
 		self.add_parameter('my_obs_dist', 1.5)
-		self.add_parameter('turn_angle', 0)
-		self.add_parameter('turn_speed', 0.4)
 
 		# references to used behaviors
 
@@ -62,14 +59,8 @@ class DemoBehaviorSM(Behavior):
 			# x:144 y:104
 			OperatableStateMachine.add('Drive Forward',
 										DemoFState(speed=self.my_speed, travel_dist=self.my_travel_dist, obstacle_dist=self.my_obs_dist),
-										transitions={'failed': 'Turn', 'done': 'finished'},
+										transitions={'failed': 'failed', 'done': 'finished'},
 										autonomy={'failed': Autonomy.Off, 'done': Autonomy.Off})
-
-			# x:331 y:288
-			OperatableStateMachine.add('Turn',
-										DemoTState(turn_angle=self.turn_angle, t_speed=self.turn_speed),
-										transitions={'done': 'Drive Forward', 'failed': 'failed'},
-										autonomy={'done': Autonomy.Off, 'failed': Autonomy.Off})
 
 
 		return _state_machine
