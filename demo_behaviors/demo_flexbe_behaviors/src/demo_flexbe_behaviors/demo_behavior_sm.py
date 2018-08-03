@@ -8,8 +8,8 @@
 ###########################################################
 
 from flexbe_core import Behavior, Autonomy, OperatableStateMachine, ConcurrencyContainer, PriorityContainer, Logger
-from turtlebot_flexbe_states.go_forward_state import GoFowardState
-from turtlebot_flexbe_states.turn_state import TurnState
+from demo_flexbe_states.go_forward_state import DemoFState
+from demo_flexbe_states.turn_state import DemoTState
 # Additional imports can be added inside the following tags
 # [MANUAL_IMPORT]
 
@@ -17,24 +17,24 @@ from turtlebot_flexbe_states.turn_state import TurnState
 
 
 '''
-Created on Tue Jul 17 2018
-@author: Ephson
+Created on Fri Aug 03 2018
+@author: Alberto Ezquerro
 '''
-class DriveForwardSM(Behavior):
+class DemoBehaviorSM(Behavior):
 	'''
-	Enables robot to move a certain distance.
+	A behavior for the demo of the FlexBe course
 	'''
 
 
 	def __init__(self):
-		super(DriveForwardSM, self).__init__()
-		self.name = 'Drive Forward'
+		super(DemoBehaviorSM, self).__init__()
+		self.name = 'Demo Behavior'
 
 		# parameters of this behavior
 		self.add_parameter('my_speed', 0.4)
-		self.add_parameter('distance_to_travel', 0.35)
-		self.add_parameter('obstance_distance', 1.5)
-		self.add_parameter('turn_angle_3', 0)
+		self.add_parameter('my_travel_dist', 1)
+		self.add_parameter('my_obs_dist', 1.5)
+		self.add_parameter('turn_angle', 0)
 		self.add_parameter('turn_speed', 0.4)
 
 		# references to used behaviors
@@ -49,7 +49,7 @@ class DriveForwardSM(Behavior):
 
 
 	def create(self):
-		# x:780 y:93, x:798 y:306
+		# x:512 y:35, x:516 y:173
 		_state_machine = OperatableStateMachine(outcomes=['finished', 'failed'])
 
 		# Additional creation code can be added inside the following tags
@@ -59,17 +59,17 @@ class DriveForwardSM(Behavior):
 
 
 		with _state_machine:
-			# x:168 y:169
-			OperatableStateMachine.add('Drive State',
-										GoFowardState(speed=self.my_speed, travel_dist=self.distance_to_travel, obstacle_dist=self.obstance_distance),
-										transitions={'failed': 'TurnAround', 'done': 'finished'},
+			# x:144 y:104
+			OperatableStateMachine.add('Drive Forward',
+										DemoFState(speed=self.my_speed, travel_dist=self.my_travel_dist, obstacle_dist=self.my_obs_dist),
+										transitions={'failed': 'Turn', 'done': 'finished'},
 										autonomy={'failed': Autonomy.Off, 'done': Autonomy.Off})
 
-			# x:467 y:217
-			OperatableStateMachine.add('TurnAround',
-										TurnState(turn_angle=self.turn_angle_3, t_speed=self.turn_speed),
-										transitions={'done': 'Drive State', 'failed': 'failed'},
-										autonomy={'done': Autonomy.High, 'failed': Autonomy.Off})
+			# x:331 y:288
+			OperatableStateMachine.add('Turn',
+										DemoTState(turn_angle=self.turn_angle, t_speed=self.turn_speed),
+										transitions={'done': 'Drive Forward', 'failed': 'failed'},
+										autonomy={'done': Autonomy.Off, 'failed': Autonomy.Off})
 
 
 		return _state_machine

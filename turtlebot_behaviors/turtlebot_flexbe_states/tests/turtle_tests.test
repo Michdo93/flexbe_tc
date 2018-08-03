@@ -1,9 +1,0 @@
-path: turtlebot_flexbe_states.go_forward_state
-class: GoFowardState
-
-params:
-    speed: 0.4
-    travel_dist: 1
-    obstacle_dist: 1.5
-
-outcome: failed

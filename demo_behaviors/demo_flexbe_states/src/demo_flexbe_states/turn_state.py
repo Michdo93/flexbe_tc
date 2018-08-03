@@ -6,7 +6,7 @@ from flexbe_core.proxy import ProxyActionClient
 
 from vision_follower.msg import SpinAction, SpinGoal, SpinResult, SpinFeedback
 
-class TurnState(EventState):
+class DemoTState(EventState):
     '''
 	AvoidObstacleState implements a couple of basic obstacle avoidance algorithms. This state allows the robot to choose a different
     to go to.
@@ -18,7 +18,7 @@ class TurnState(EventState):
 
 	'''
     def __init__(self, turn_angle, t_speed):
-        super(TurnState, self).__init__(outcomes=['done', 'failed'])
+        super(DemoTState, self).__init__(outcomes=['done', 'failed'])
         self._turn_angle = turn_angle
         self._t_speed = t_speed
         

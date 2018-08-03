@@ -1,8 +1,9 @@
 <package>
-  <name>turtlebot_flexbe_behaviors</name>
+  <name>demo_flexbe_states</name>
   <version>1.0.0</version>
   <description>
-     turtlebot_flexbe_behaviors references all implemented behaviors.
+     demo_flexbe_states provides a collection of custom states.
+     Feel free to add new states.
   </description>
   <maintainer email="todo@todo.com">TODO</maintainer>
   <license>BSD</license>
@@ -11,8 +12,10 @@
 
   <run_depend>rospy</run_depend>
 
+  <run_depend>flexbe_core</run_depend>
+
   <export>
-    <flexbe_behaviors />
+    <flexbe_states />
   </export>
 
 </package>

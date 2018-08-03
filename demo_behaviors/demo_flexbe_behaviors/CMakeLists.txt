@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 2.8.3)
-project(turtlebot_flexbe_behaviors)
+project(demo_flexbe_behaviors)
 
 find_package(catkin REQUIRED)
 
